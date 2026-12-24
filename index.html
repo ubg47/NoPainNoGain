@@ -1,42 +1,94 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-	<title>Sort The Court</title>
-	<meta name="robots" content="noindex">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>No Pain No Gain</title>
 
-	<script>
-	window.config = {
-		loader: 'unity-2020',
-		debug: false,
-		maxRatio: 24 / 9,
-		minRatio: 9 / 24,
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-		title: 'No Pain No Gain - Ragdoll Sandbox',
-		thumbnail: 'https:\/\/img.poki-cdn.com\/98f74d4af850ec890440ab2db2d34684.jfif',
-		numScreenshots:  4 ,
+        body {
+            margin: 0;
+            background: #231F20;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
 
-		unityVersion: '6000.0.62f1',
-		unityWebglBuildUrl: '',
+        #unity-container {
+            width: min(960px, 100vw);
+        }
 
-		fileSize:  10 ,
-		cachedDecompressedFileSizes: {
-			'1f272e05ec5097cb9be97ff5311d9a2a.loader.js':  26454 ,
-			'45172324b586253e1968929d64dae0e9.framework.js':  75119 ,
-			'61f74fc211dd2e812d348f5b64210a56.data':  4928562 ,
-			'8d8c6faf2d1222c5f3580902786abcf2.wasm':  5946822 ,
-		},
-		"metadata": {"poki_template_version":1,"background_color":"#000000","code_filename":"8d8c6faf2d1222c5f3580902786abcf2.wasm","company_name":"Rike Games","data_filename":"61f74fc211dd2e812d348f5b64210a56.data","development_player":"false","framework_filename":"45172324b586253e1968929d64dae0e9.framework.js","height":"974","loader_filename":"1f272e05ec5097cb9be97ff5311d9a2a.loader.js","product_name":"No Pain No Gain!","product_version":"0.7","splash_screen_style":"Dark","unity_version":"6000.0.62f1","use_data_caching":"true","use_threads":"false","use_wasm":"true","use_webgl_1_0":"false","use_webgl_2_0":"true","width":"1844"}
-	};
-	</script>
-<!-- will be copied to the resulting head //-->
+        #unity-canvas {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            display: block;
+            background: #231F20;
+        }
+
+        #loading {
+            color: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            padding: 12px;
+        }
+    </style>
 </head>
+
 <body>
-	<script src="./master-loader.js?v=5"></script>
-<!-- will be copied to the resulting body //-->
-<!-- will also be copied to the resulting body //-->
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"81eada12d4a341b09bf9583068bc5f28","r":1,"spa":2}' crossorigin="anonymous"></script>
+    <div id="unity-container">
+        <canvas id="unity-canvas"
+                width="960"
+                height="540"
+                tabindex="-1"></canvas>
+
+        <div id="loading">Loading Sort the Court...</div>
+    </div>
+
+    <script>
+        const canvas = document.querySelector("#unity-canvas");
+        const loading = document.querySelector("#loading");
+
+        const buildUrl = "Build/";
+
+        const config = {
+            dataUrl: buildUrl + "61f74fc211dd2e812d348f5b64210a56.data",
+            frameworkUrl: buildUrl + "45172324b586253e1968929d64dae0e9.framework.js",
+            codeUrl: buildUrl + "'8d8c6faf2d1222c5f3580902786abcf2.wasm",
+            streamingAssetsUrl: "StreamingAssets",
+            companyName: "people",
+            productName: "No apin No Gain",
+            productVersion: "2.5.2"
+        };
+
+        const loader = document.createElement("script");
+
+        loader.src = buildUrl +
+            "1f272e05ec5097cb9be97ff5311d9a2a.loader.js";
+
+        loader.onload = () => {
+            createUnityInstance(canvas, config, progress => {
+                loading.textContent =
+                    "Loading: " + Math.round(progress * 100) + "%";
+            }).then(instance => {
+                loading.remove();
+                window.unityInstance = instance;
+            }).catch(error => {
+                loading.textContent = "Unity error: " + error;
+                console.error(error);
+            });
+        };
+
+        loader.onerror = () => {
+            loading.textContent = "Could not load Unity loader.";
+        };
+
+        document.body.appendChild(loader);
+    </script>
 </body>
 </html>
